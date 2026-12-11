@@ -1,20 +1,45 @@
-export default function Skills() {
-    const skills = ['React', 'Node.js', 'TypeScript', '.NET', 'AWS Cloud', 'Next.js', 'React Native', 'Python', 'SQL', 'RabbitMQ'];
+import Section from "./Section";
 
-    return (
-        <section className="py-16" id="skills">
-            <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Skills</h2>
-        
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-4xl mx-auto">
-                {skills.map((skill) => (
-                    <div
-                        key={skill}
-                        className="bg-gray-800 text-white rounded-lg p-4 text-center font-medium hover:bg-gray-700 transition-colors duration-200"
-                    >
-                        {skill}
-                    </div>
-                ))}
+const skillGroups = [
+  {
+    category: "Frontend",
+    items: ["React", "Next.js", "Tailwind CSS"],
+  },
+  {
+    category: "Backend",
+    items: ["Node.js", "NestJS", ".NET", "FastAPI"],
+  },
+  {
+    category: "Data & Cloud",
+    items: ["PostgreSQL", "Prisma", "RabbitMQ", "AWS"],
+  },
+];
+
+export default function Skills() {
+  return (
+    <Section id="skills" title="Skills">
+      <div className="space-y-4">
+        {skillGroups.map((group) => (
+          <div
+            key={group.category}
+            className="grid sm:grid-cols-[140px_1fr] gap-2 sm:gap-6 items-baseline"
+          >
+            <span className="text-sm text-neutral-500 dark:text-neutral-400">
+              {group.category}
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {group.items.map((skill) => (
+                <span
+                  key={skill}
+                  className="font-mono text-xs text-neutral-700 bg-neutral-100/80 border border-neutral-200/80 dark:text-neutral-300 dark:bg-neutral-900/80 dark:border-neutral-800 px-2.5 py-1 rounded-md"
+                >
+                  {skill}
+                </span>
+              ))}
             </div>
-        </section>
-    );
-};
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}

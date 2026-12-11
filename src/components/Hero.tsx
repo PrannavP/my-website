@@ -1,46 +1,68 @@
-import {
-    Github,
-    Linkedin,
-    Mail,
-    Instagram,
-    Twitter,
-} from 'lucide-react';
+import { useState } from "react";
+import { Github, Linkedin, Instagram, Twitter, Check, Copy } from "lucide-react";
 
-const Hero = () => {
-    const socialLinks = [
-        { icon: <Github size={22} />, url: 'https://github.com/PrannavP', label: 'GitHub' },
-        { icon: <Instagram size={22} />, url: 'https://instagram.com/pr4nnv.p', label: 'Instagram' },
-        { icon: <Linkedin size={22} />, url: 'https://www.linkedin.com/in/prannav-panta-143359193/', label: 'LinkedIn' },
-        { icon: <Twitter size={22} />, url: 'https://x.com/prannavlol', label: 'Twitter' },
-        { icon: <Mail size={22} />, url: 'mailto:prannavpanta59@gmail.com', label: 'Email' }
-    ];
+const EMAIL = "pantaprannav59@gmail.com";
 
-    return (
-        <section className="py-20 text-center" id="hero">
-            <h1 className="text-5xl font-bold text-gray-800 mb-4">
-                Prannav Panta
-            </h1>
-            
-            <p className="text-2xl text-gray-600 mb-12">
-                Full Stack Developer
-            </p>
-            
-            <div className="flex gap-4 justify-center">
-                {socialLinks.map((social, idx) => (
-                    <a
-                        key={idx}
-                        href={social.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-3 text-gray-700 hover:text-blue-500 transition-all duration-200 hover:scale-110"
-                        aria-label={social.label}
-                    >
-                        {social.icon}
-                    </a>
-                ))}
-            </div>
-        </section>
-    );
-};
+const socialLinks = [
+  { Icon: Github, url: "https://github.com/PrannavP", label: "GitHub" },
+  { Icon: Instagram, url: "https://instagram.com/pr4nnv.p", label: "Instagram" },
+  { Icon: Linkedin, url: "https://www.linkedin.com/in/prannav-panta-143359193/", label: "LinkedIn" },
+  { Icon: Twitter, url: "https://x.com/prannavlol", label: "Twitter" },
+];
 
-export default Hero;
+export default function Hero() {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
+  return (
+    <section className="pt-10 pb-10 sm:pt-16 sm:pb-14" id="hero">
+      <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+        Prannav Panta
+      </h1>
+      <p className="text-base text-neutral-500 dark:text-neutral-400 mt-1.5">
+        Full Stack Developer · Building web applications and ERP systems.
+      </p>
+
+      <div className="flex flex-wrap items-center gap-4 mt-6">
+        {socialLinks.map(({ Icon, url, label }) => (
+          <a
+            key={label}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-neutral-400 hover:text-neutral-900 dark:text-neutral-500 dark:hover:text-neutral-100 transition-colors duration-150"
+            aria-label={label}
+            title={label}
+          >
+            <Icon size={18} />
+          </a>
+        ))}
+
+        <span className="hidden sm:inline-block h-3.5 w-px bg-neutral-200 dark:bg-neutral-800" aria-hidden="true" />
+
+        <button
+          type="button"
+          onClick={handleCopyEmail}
+          className={`inline-flex items-center gap-1.5 font-mono text-xs transition-colors duration-150 ${
+            copied
+              ? "text-emerald-600 dark:text-emerald-400"
+              : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+          }`}
+          aria-label="Copy email address"
+        >
+          {copied ? <Check size={13} /> : <Copy size={13} />}
+          <span>{copied ? "Copied" : EMAIL}</span>
+        </button>
+      </div>
+    </section>
+  );
+}
