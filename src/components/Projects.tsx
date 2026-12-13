@@ -1,46 +1,84 @@
 import { ArrowUpRight } from "lucide-react";
 import Section from "./Section";
 
-const projects = [
+interface Project {
+  name: string;
+  description: string;
+  stack: string[];
+  tag?: string;
+  link?: string;
+  links?: { label: string; url: string }[];
+}
+
+const projects: Project[] = [
   {
     name: "NepalHRMS",
     tag: "In development",
     description:
       "A platform for organizations to manage their workforce, payroll, attendance, and compliance across Nepal.",
+    stack: ["React", "NestJS", "Prisma", "PostgreSQL"],
   },
   {
     name: "PaymentService",
     description: "NestJS payment microservice with Khalti integration, RabbitMQ messaging, and PostgreSQL.",
+    stack: ["NestJS", "TypeScript", "PostgreSQL", "RabbitMQ"],
     link: "https://github.com/prannavP/PaymentService",
   },
   {
     name: "DailyEmailSender",
     description: "Self-hosted daily email service for learning new words, idioms, and quotes.",
+    stack: ["Python"],
     link: "https://github.com/PrannavP/DailyEmailSender-IdiomsQuotesWords",
   },
   {
+    name: "ReactNestJSAdminPortalTemplate",
+    description:
+      "Reusable full-stack admin portal template with React, NestJS, and a SQL database migration pipeline.",
+    stack: ["React", "NestJS", "PostgreSQL"],
+    link: "https://github.com/PrannavP/ReactNestJSAdminPortalTemplate",
+  },
+  {
     name: "BookMyTicket",
-    description: "Frontend web app for browsing events and booking tickets.",
-    link: "https://github.com/PrannavP/BookMyTicket-Frontend",
+    description: "Full-stack web app for browsing events and booking tickets.",
+    stack: ["React", "Node.js", "PostgreSQL"],
+    links: [
+      { label: "Frontend", url: "https://github.com/PrannavP/BookMyTicket-Frontend" },
+      { label: "Backend", url: "https://github.com/PrannavP/BookMyTicket-Backend" },
+    ],
   },
   {
     name: "BhokMandu",
     description: "Food ordering and local restaurant discovery platform.",
+    stack: ["C#", "Razor Pages", "MySQL"],
     link: "https://github.com/PrannavP/BhokMandu",
   },
   {
     name: "Service Center Management System",
-    description: "Web application for managing service requests, repairs, and inventory.",
-    link: "https://github.com/PrannavP/SCMS",
+    description: "Multi-service platform for managing service requests, repairs, inventory, and OCR document scanning.",
+    stack: ["React", "Node.js", "AWS Textract", "PostgreSQL"],
+    links: [
+      { label: "Frontend", url: "https://github.com/PrannavP/ServiceCenterSystemFrontend" },
+      { label: "Backend", url: "https://github.com/PrannavP/ServiceCenterSystemBackend" },
+      { label: "Mobile", url: "https://github.com/PrannavP/Service-Center-App" },
+      { label: "OCR", url: "https://github.com/PrannavP/servicecenter-ocr" },
+    ],
   },
   {
     name: "HR Analytics System",
-    description: "Frontend dashboard for workforce metrics and HR management.",
-    link: "https://github.com/PrannavP/hrm-system-hr-frontend",
+    description: "Multi-portal HR management, employee app, and workforce analytics platform.",
+    stack: ["React", "Node.js", "Flutter", "Python", "Pandas"],
+    links: [
+      { label: "HR Portal", url: "https://github.com/PrannavP/hrm-system-hr-frontend" },
+      { label: "Employee Portal", url: "https://github.com/PrannavP/hrm-system-employee-frontend" },
+      { label: "Backend", url: "https://github.com/PrannavP/hrm-system-backend" },
+      { label: "Mobile", url: "https://github.com/PrannavP/HR-Employee-App" },
+      { label: "ML", url: "https://github.com/PrannavP/HR-Analytics-Machine-Learning" },
+    ],
   },
   {
     name: "File Sharing Web App",
     description: "Web application for uploading and sharing files via links.",
+    stack: ["React", "Node.js", "MySQL"],
     link: "https://github.com/PrannavP/File-Sharing-Webapp",
   },
 ];
@@ -49,7 +87,7 @@ export default function Projects() {
   return (
     <Section id="projects" title="Projects">
       <div className="divide-y divide-neutral-200/80 border-y border-neutral-200/80 dark:divide-neutral-800/80 dark:border-neutral-800/80">
-        {projects.map(({ name, description, link, tag }) => {
+        {projects.map(({ name, description, link, links, tag, stack }) => {
           const content = (
             <>
               <div>
@@ -66,6 +104,32 @@ export default function Projects() {
                 <span className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5 block">
                   {description}
                 </span>
+                {links && (
+                  <div className="mt-2 flex flex-wrap gap-3">
+                    {links.map((repo) => (
+                      <a
+                        key={repo.label}
+                        href={repo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-xs text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white transition-colors"
+                      >
+                        <span>{repo.label}</span>
+                        <ArrowUpRight size={12} />
+                      </a>
+                    ))}
+                  </div>
+                )}
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="font-mono text-[11px] text-neutral-600 bg-neutral-100/80 border border-neutral-200/80 dark:text-neutral-400 dark:bg-neutral-900/80 dark:border-neutral-800/90 px-2.5 py-0.5 rounded-full"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
               {link && (
                 <ArrowUpRight
