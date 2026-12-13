@@ -11,7 +11,11 @@ const skillGroups = [
   },
   {
     category: "Data & Cloud",
-    items: ["PostgreSQL", "Prisma", "RabbitMQ", "AWS"],
+    items: ["PostgreSQL", "Prisma", "Kafka", "RabbitMQ", "AWS"],
+  },
+  {
+    category: "Soft Skills",
+    items: ["Code Review", "Communication", "Fast Learner"],
   },
 ];
 

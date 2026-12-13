@@ -5,15 +5,21 @@ const experiences = [
     role: "Full Stack Developer",
     company: "Aegis Software Pvt. Ltd.",
     period: "May 2025 — Present",
-    description:
-      "Joined as an intern and later promoted to trainee. Initially worked on an OTA (Online Travel Agency) platform, contributing to the Admin Portal using Next.js, .NET, and PostgreSQL. Currently working on the company’s core legacy HMS ERP (Hotel Management System – Enterprise Resource Planning), focusing on maintaining and enhancing ERP modules, implementing new features, optimizing backend logic and APIs, managing schemas, and improving UI performance and scalability.",
+    highlights: [
+      "Built Admin Portal features for an Online Travel Agency platform using Next.js, .NET, and PostgreSQL.",
+      "Developing and maintaining core Hotel Management System ERP modules and database schemas.",
+      "Built an automated guest data sync pipeline to the government's Foreign Nationals Management Information System (FNMIS), streaming hotel guest events via Kafka to a background worker.",
+      "Optimizing backend APIs, business logic, and UI performance across the legacy ERP system.",
+    ],
   },
   {
     role: "Web Developer Intern",
     company: "E-Prabidhi Pvt. Ltd.",
     period: "Jun — Jul 2023",
-    description:
-      "Learning and applying full-stack development fundamentals, focusing on PHP and database management. Building and integrating backend APIs with frontend interfaces to create dynamic, data-driven web applications while improving understanding of server-client communication and deployment workflows.",
+    highlights: [
+      "Built data-driven web applications using PHP and relational databases.",
+      "Integrated backend APIs with frontend interfaces and learned deployment workflows.",
+    ],
   },
 ];
 
@@ -36,9 +42,11 @@ export default function Experience() {
               <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-0.5">
                 {exp.company}
               </p>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mt-2.5">
-                {exp.description}
-              </p>
+              <ul className="mt-2.5 space-y-1.5 list-disc pl-4 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed marker:text-neutral-400 dark:marker:text-neutral-600">
+                {exp.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
           </div>
         ))}
