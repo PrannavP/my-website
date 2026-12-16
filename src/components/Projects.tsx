@@ -37,15 +37,15 @@ const projects: Project[] = [
     stack: ["React", "NestJS", "PostgreSQL"],
     link: "https://github.com/PrannavP/ReactNestJSAdminPortalTemplate",
   },
-  {
-    name: "BookMyTicket",
-    description: "Full-stack web app for browsing events and booking tickets.",
-    stack: ["React", "Node.js", "PostgreSQL"],
-    links: [
-      { label: "Frontend", url: "https://github.com/PrannavP/BookMyTicket-Frontend" },
-      { label: "Backend", url: "https://github.com/PrannavP/BookMyTicket-Backend" },
-    ],
-  },
+  // {
+  //   name: "BookMyTicket",
+  //   description: "Full-stack web app for browsing events and booking tickets.",
+  //   stack: ["React", "Node.js", "PostgreSQL"],
+  //   links: [
+  //     { label: "Frontend", url: "https://github.com/PrannavP/BookMyTicket-Frontend" },
+  //     { label: "Backend", url: "https://github.com/PrannavP/BookMyTicket-Backend" },
+  //   ],
+  // },
   {
     name: "BhokMandu",
     description: "Food ordering and local restaurant discovery platform.",
@@ -75,12 +75,12 @@ const projects: Project[] = [
       { label: "ML", url: "https://github.com/PrannavP/HR-Analytics-Machine-Learning" },
     ],
   },
-  {
-    name: "File Sharing Web App",
-    description: "Web application for uploading and sharing files via links.",
-    stack: ["React", "Node.js", "MySQL"],
-    link: "https://github.com/PrannavP/File-Sharing-Webapp",
-  },
+  // {
+  //   name: "File Sharing Web App",
+  //   description: "Web application for uploading and sharing files via links.",
+  //   stack: ["React", "Node.js", "MySQL"],
+  //   link: "https://github.com/PrannavP/File-Sharing-Webapp",
+  // },
 ];
 
 export default function Projects() {
